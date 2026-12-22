@@ -1,29 +1,12 @@
 #include "trek.dtsi"
 
 / {
+    /* Mock kscan: uses zero GPIO pins so LEDs and nice!view run with zero conflicts */
     kscan0: kscan0 {
-        compatible = "zmk,kscan-gpio-charlieplex";
-        wakeup-source;
-
-        gpios
-            = <&pro_micro 8 GPIO_ACTIVE_HIGH>
-            , <&io_expander 9 GPIO_ACTIVE_HIGH>
-            , <&io_expander 10 GPIO_ACTIVE_HIGH>
-            , <&io_expander 11 GPIO_ACTIVE_HIGH>
-            , <&io_expander 12 GPIO_ACTIVE_HIGH>
-            , <&io_expander 13 GPIO_ACTIVE_HIGH>
-            , <&io_expander 14 GPIO_ACTIVE_HIGH>
-            , <&io_expander 1 GPIO_ACTIVE_HIGH>
-            , <&gpio1 1 GPIO_ACTIVE_HIGH>
-            , <&pro_micro 10 GPIO_ACTIVE_HIGH>
-            , <&pro_micro 14 GPIO_ACTIVE_HIGH>
-            , <&pro_micro 9 GPIO_ACTIVE_HIGH>
-            , <&pro_micro 16 GPIO_ACTIVE_HIGH>
-            , <&pro_micro 15 GPIO_ACTIVE_HIGH>
-            , <&pro_micro 18 GPIO_ACTIVE_HIGH>
-            , <&pro_micro 19 GPIO_ACTIVE_HIGH>
-            , <&gpio1 0 GPIO_ACTIVE_HIGH>
-            ;
+        compatible = "zmk,kscan-mock";
+        columns = <1>;
+        rows = <1>;
+        events = <0>;
     };
 
     encoder_1: encoder_1 {
@@ -41,36 +24,9 @@
     };
 };
 
-&pinctrl {
-    i2c1_default: i2c1_default {
-        group1 {
-            psels = <NRF_PSEL(TWIM_SDA, 1, 0)>,
-                    <NRF_PSEL(TWIM_SCL, 0, 11)>;
-        };
-    };
-
-    i2c1_sleep: i2c1_sleep {
-        group1 {
-            psels = <NRF_PSEL(TWIM_SDA, 1, 0)>,
-                    <NRF_PSEL(TWIM_SCL, 0, 11)>;
-            low-power-enable;
-        };
-    };
-};
-
+/* Disabled temporarily until MCP23017 is physically wired */
 &i2c1 {
-    status = "okay";
-    pinctrl-0 = <&i2c0_default>;
-    pinctrl-1 = <&i2c0_sleep>;
-    pinctrl-names = "default", "sleep";
-
-    io_expander: mcp23017@20 {
-        compatible = "microchip,mcp230xx";
-        reg = <0x20>;
-        gpio-controller;
-        #gpio-cells = <2>;
-        ngpios = <16>;
-    };
+    status = "disabled";
 };
 
 &physical_layout_trek {
