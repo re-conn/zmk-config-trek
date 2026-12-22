@@ -4,6 +4,24 @@ if SHIELD_TREK
 config ZMK_KEYBOARD_NAME
     default "trek"
 
+config I2C
+    default y
+
+config GPIO
+    default y
+
+config GPIO_MCP230XX
+    default y
+
+config EC11
+    default y
+
+config EC11_TRIGGER_GLOBAL_THREAD
+    default y
+
+config WS2812_STRIP
+    default y
+
 endif
 
 # --- Pinctrl Kconfig for part "unibody" ---
