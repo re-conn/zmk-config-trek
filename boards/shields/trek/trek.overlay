@@ -65,7 +65,7 @@
     pinctrl-names = "default", "sleep";
 
     io_expander: mcp23017@20 {
-        compatible = "microchip,mcp23017";
+        compatible = "microchip,mcp230xx";
         reg = <0x20>;
         gpio-controller;
         #gpio-cells = <2>;
