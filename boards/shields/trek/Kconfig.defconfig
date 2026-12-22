@@ -1,0 +1,15 @@
+if SHIELD_TREK
+
+# Name must be less than 16 characters long!
+config ZMK_KEYBOARD_NAME
+    default "trek"
+
+endif
+
+# --- Pinctrl Kconfig for part "unibody" ---
+if BOARD_NICE_NANO_V2 && SHIELD_TREK
+
+config SPI
+    default y
+
+endif
