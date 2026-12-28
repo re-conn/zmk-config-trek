@@ -23,7 +23,6 @@
             , <&pro_micro 18 GPIO_ACTIVE_LOW>
             , <&pro_micro 19 GPIO_ACTIVE_LOW>
             , <&io_expander 9 GPIO_ACTIVE_LOW>
-            , <&io_expander 9 GPIO_ACTIVE_LOW>
             ;
     };
 
