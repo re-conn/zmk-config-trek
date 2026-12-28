@@ -7,22 +7,21 @@
 
         gpios
             = <&pro_micro 8 GPIO_ACTIVE_HIGH>
-            , <&io_expander 9 GPIO_ACTIVE_HIGH>
-            , <&io_expander 10 GPIO_ACTIVE_HIGH>
-            , <&io_expander 11 GPIO_ACTIVE_HIGH>
-            , <&io_expander 12 GPIO_ACTIVE_HIGH>
-            , <&io_expander 13 GPIO_ACTIVE_HIGH>
-            , <&io_expander 14 GPIO_ACTIVE_HIGH>
             , <&io_expander 1 GPIO_ACTIVE_HIGH>
+            , <&io_expander 13 GPIO_ACTIVE_HIGH>
+            , <&io_expander 2 GPIO_ACTIVE_HIGH>
+            , <&io_expander 12 GPIO_ACTIVE_HIGH>
+            , <&io_expander 11 GPIO_ACTIVE_HIGH>
+            , <&io_expander 10 GPIO_ACTIVE_HIGH>
+            , <&io_expander 14 GPIO_ACTIVE_HIGH>
             , <&gpio1 1 GPIO_ACTIVE_HIGH>
             , <&pro_micro 10 GPIO_ACTIVE_HIGH>
             , <&pro_micro 14 GPIO_ACTIVE_HIGH>
             , <&pro_micro 9 GPIO_ACTIVE_HIGH>
             , <&pro_micro 16 GPIO_ACTIVE_HIGH>
-            , <&pro_micro 15 GPIO_ACTIVE_HIGH>
             , <&pro_micro 18 GPIO_ACTIVE_HIGH>
             , <&pro_micro 19 GPIO_ACTIVE_HIGH>
-            , <&gpio1 0 GPIO_ACTIVE_HIGH>
+            , <&io_expander 9 GPIO_ACTIVE_HIGH>
             ;
     };
 
