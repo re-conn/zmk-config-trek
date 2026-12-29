@@ -1,35 +1,23 @@
-/*
- * ZMK nice!view Custom Art: "The Final Frontier" (Horizontal / Landscape)
- * Canvas: 140x68 px (upright landscape for horizontal nice!view)
- * Color format: LV_IMG_CF_INDEXED_1BIT (LVGL v8 / ZMK v0.3)
- */
-
 #include <lvgl.h>
 
 #ifndef LV_ATTRIBUTE_MEM_ALIGN
 #define LV_ATTRIBUTE_MEM_ALIGN
 #endif
 
-#ifndef LV_ATTRIBUTE_IMG_THE_FINAL_FRONTIER
-#define LV_ATTRIBUTE_IMG_THE_FINAL_FRONTIER
+#ifndef LV_ATTRIBUTE_IMG_LEFT_IMAGE
+#define LV_ATTRIBUTE_IMG_LEFT_IMAGE
 #endif
 
-const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_THE_FINAL_FRONTIER uint8_t the_final_frontier_map[] = {
-#if CONFIG_LV_COLOR_DEPTH == 1 || CONFIG_LV_COLOR_DEPTH == 8
-    /* Color palette: Index 0 = Background, Index 1 = Foreground */
-    0x00, 0x00, 0x00, 0xff,
-    0xff, 0xff, 0xff, 0xff,
-#endif
-#if CONFIG_LV_COLOR_DEPTH == 16
-    0x00, 0x00, 0xff,
-    0xff, 0xff, 0xff,
-#endif
-#if CONFIG_LV_COLOR_DEPTH == 32
-    0x00, 0x00, 0x00, 0xff,
-    0xff, 0xff, 0xff, 0xff,
+const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_LEFT_IMAGE uint8_t left_image_map[] = {
+#if CONFIG_NICE_VIEW_WIDGET_INVERTED
+    0x00, 0x00, 0x00, 0xff, /*Color of index 0*/
+    0xff, 0xff, 0xff, 0xff, /*Color of index 1*/
+#else
+    0xff, 0xff, 0xff, 0xff, /*Color of index 0*/
+    0x00, 0x00, 0x00, 0xff, /*Color of index 1*/
 #endif
 
-    /* Pixel data (140x68, 1-bit indexed, 1224 bytes) */
+    /* Pixel data: "The Final Frontier" (140x68 horizontal, 1-bit indexed, 1224 bytes) */
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x7f, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
     0xff, 0xff, 0xff, 0xe0, 0x40, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -109,12 +97,12 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_THE_FINAL
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
-const lv_img_dsc_t the_final_frontier = {
+const lv_img_dsc_t left_image = {
     .header.cf = LV_IMG_CF_INDEXED_1BIT,
     .header.always_zero = 0,
     .header.reserved = 0,
     .header.w = 140,
     .header.h = 68,
     .data_size = 1232,
-    .data = the_final_frontier_map,
+    .data = left_image_map,
 };
