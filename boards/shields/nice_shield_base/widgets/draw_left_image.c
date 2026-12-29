@@ -9,6 +9,5 @@ void draw_left_image(lv_obj_t *canvas) {
 
     lv_img_set_src(art, &left_image);
 
-    lv_obj_align(art, LV_ALIGN_TOP_LEFT, 36, 0);
+    lv_obj_align(art, LV_ALIGN_CENTER, 0, 0);
 }
-
