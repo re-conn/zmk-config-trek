@@ -21,7 +21,7 @@
 include:
 
   - board: nice_nano_v2
-    shield: trek nice_view
+    shield: trek nice_shield_base
 ## To build with ZMK Studio support, uncomment the following block
 ## by removing the leading '#' from each line.
 
