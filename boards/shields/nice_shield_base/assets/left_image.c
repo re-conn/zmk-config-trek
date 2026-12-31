@@ -99,12 +99,12 @@ const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_LEFT_IMAG
   0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 
 };
 
-const lv_img_dsc_t pixil-frame-0 = {
-  .header.cf = LV_IMG_CF_ALPHA_1BIT,
+const lv_img_dsc_t left_image = {
+  .header.cf = LV_IMG_CF_INDEXED_1BIT,
   .header.always_zero = 0,
   .header.reserved = 0,
   .header.w = 160,
   .header.h = 68,
-  .data_size = 1360,
-  .data = pixil-frame-0_map,
+  .data_size = sizeof(left_image_map),
+  .data = left_image_map,
 };
